@@ -1,0 +1,754 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>8.0.30703</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{36719ABF-AF68-4900-8E70-F4A38D083B84}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Ats</RootNamespace>
+    <AssemblyName>Ats</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <PublishUrl>publish\</PublishUrl>
+    <Install>true</Install>
+    <InstallFrom>Disk</InstallFrom>
+    <UpdateEnabled>false</UpdateEnabled>
+    <UpdateMode>Foreground</UpdateMode>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
+    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdateRequired>false</UpdateRequired>
+    <MapFileExtensions>true</MapFileExtensions>
+    <ApplicationRevision>0</ApplicationRevision>
+    <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
+    <IsWebBootstrapper>false</IsWebBootstrapper>
+    <UseApplicationTrust>false</UseApplicationTrust>
+    <BootstrapperEnabled>true</BootstrapperEnabled>
+    <TargetFrameworkProfile />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+    <PlatformTarget>x64</PlatformTarget>
+  </PropertyGroup>
+  <PropertyGroup>
+    <StartupObject>Ats.Program</StartupObject>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.Bcl.AsyncInterfaces, Version=8.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Bcl.AsyncInterfaces.8.0.0\lib\net462\Microsoft.Bcl.AsyncInterfaces.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.13.0.1\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="Sap.Data.Hana.v4.5, Version=1.0.120.0, Culture=neutral, PublicKeyToken=0326b8ea63db4bc4, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\..\Program Files (x86)\sap\hdbclient\ado.net\v4.5\Sap.Data.Hana.v4.5.dll</HintPath>
+    </Reference>
+    <Reference Include="SeleniumExtras.WaitHelpers, Version=3.11.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\DotNetSeleniumExtras.WaitHelpers.3.11.0\lib\net45\SeleniumExtras.WaitHelpers.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Buffers, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Buffers.4.5.1\lib\net461\System.Buffers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Collections.Immutable, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Collections.Immutable.8.0.0\lib\net462\System.Collections.Immutable.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Core" />
+    <Reference Include="System.IO.Compression, Version=4.1.2.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.IO.Compression.4.3.0\lib\net46\System.IO.Compression.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Memory, Version=4.0.1.2, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Memory.4.5.5\lib\net461\System.Memory.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Numerics.Vectors, Version=4.1.4.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Numerics.Vectors.4.5.0\lib\net46\System.Numerics.Vectors.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Runtime.CompilerServices.Unsafe.6.0.0\lib\net461\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Text.Encodings.Web, Version=8.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Text.Encodings.Web.8.0.0\lib\net462\System.Text.Encodings.Web.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Text.Json, Version=8.0.0.6, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Text.Json.8.0.6\lib\net462\System.Text.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Threading.Channels, Version=8.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Threading.Channels.8.0.0\lib\net462\System.Threading.Channels.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Threading.Tasks.Extensions, Version=4.2.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Threading.Tasks.Extensions.4.5.4\lib\net461\System.Threading.Tasks.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ValueTuple, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.ValueTuple.4.5.0\lib\net47\System.ValueTuple.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="SAPBusinessOneSDK" />
+    <Reference Include="WebDriver, Version=4.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\Selenium.WebDriver.4.10.0\lib\net48\WebDriver.dll</HintPath>
+    </Reference>
+    <Reference Include="WebDriver.Support, Version=4.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\Selenium.Support.4.8.1\lib\net48\WebDriver.Support.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="AutorizacionForm.b1f.cs">
+      <DependentUpon>AutorizacionForm.b1f</DependentUpon>
+    </Compile>
+    <Compile Include="AutorizacionSRI.cs" />
+    <Compile Include="CargaXML.b1f.cs">
+      <DependentUpon>CargaXML.b1f</DependentUpon>
+    </Compile>
+    <Compile Include="Connected Services\wsAutorizacionProd\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Entities\Catalogo.cs" />
+    <Compile Include="Entities\ConfigImpuestos.cs" />
+    <Compile Include="Entities\DetalleExportaciones.cs" />
+    <Compile Include="Entities\DetalleReembolsos.cs" />
+    <Compile Include="Entities\Parametro.cs" />
+    <Compile Include="Entities\Retenciones.cs" />
+    <Compile Include="Entities\TipoId.cs" />
+    <Compile Include="SRI\SriUtil.cs" />
+    <Compile Include="SRI\SriUtilAbs.cs" />
+    <Compile Include="Utils\Database.cs" />
+    <Compile Include="Utils\DocumentUtils.cs" />
+    <Compile Include="Utils\EscribirArchivoLog.cs" />
+    <Compile Include="Utils\TiposDocs.cs" />
+    <Compile Include="Utils\Validaciones.cs" />
+    <None Include="app.config">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="AutorizacionForm.b1f">
+      <FormCategory>UserForm</FormCategory>
+    </None>
+    <None Include="CargaXML.b1f">
+      <FormCategory>UserForm</FormCategory>
+    </None>
+    <None Include="Connected Services\wsAutorizacionProd\Ats.wsAutorizacionProd.autorizacionComprobanteLoteResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\wsAutorizacionProd\Ats.wsAutorizacionProd.autorizacionComprobanteResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\wsAutorizacionProd\Ats.wsAutorizacionProd.respuestaComprobante.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\wsAutorizacionProd\Ats.wsAutorizacionProd.respuestaLote.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\wsAutorizacionProd\AutorizacionComprobantesOfflineService.wsdl" />
+    <None Include="Form1.b1f">
+      <FormCategory>UserForm</FormCategory>
+    </None>
+    <Compile Include="Entities\DetalleAir.cs" />
+    <Compile Include="Entities\DetalleAnulados.cs" />
+    <Compile Include="Entities\DetalleCompras.cs" />
+    <Compile Include="Entities\DetalleVentas.cs" />
+    <Compile Include="Entities\FormasDePago.cs" />
+    <Compile Include="Entities\Iva.cs" />
+    <Compile Include="Entities\PagoExterior.cs" />
+    <Compile Include="Entities\VentasEst.cs" />
+    <Compile Include="Form1.b1f.cs">
+      <DependentUpon>Form1.b1f</DependentUpon>
+    </Compile>
+    <Compile Include="Program.cs" />
+    <Compile Include="Menu.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <None Include="GoogleChromePortable\App\AppInfo\appinfo.ini" />
+    <None Include="GoogleChromePortable\App\AppInfo\installer.ini" />
+    <None Include="GoogleChromePortable\App\AppInfo\pac_installer_log.ini" />
+    <None Include="GoogleChromePortable\App\Chrome-bin\128.0.6613.85\128.0.6613.85.manifest" />
+    <None Include="GoogleChromePortable\App\Chrome-bin\128.0.6613.85\chrome.dll.sig" />
+    <None Include="GoogleChromePortable\App\Chrome-bin\128.0.6613.85\chrome.exe.sig" />
+    <None Include="GoogleChromePortable\App\Chrome-bin\128.0.6613.85\chrome_100_percent.pak" />
+    <None Include="GoogleChromePortable\App\Chrome-bin\128.0.6613.85\chrome_200_percent.pak" />
+    <None Include="GoogleChromePortable\App\Chrome-bin\128.0.6613.85\default_apps\external_extensions.json" />
+    <None Include="GoogleChromePortable\App\Chrome-bin\128.0.6613.85\Extensions\external_extensions.json" />
+    <None Include="GoogleChromePortable\App\Chrome-bin\128.0.6613.85\icudtl.dat" />
+    <None Include="GoogleChromePortable\App\Chrome-bin\128.0.6613.85\Locales\af.pak" />
+    <None Include="GoogleChromePortable\App\Chrome-bin\128.0.6613.85\Locales\am.pak" />
+    <None Include="GoogleChromePortable\App\Chrome-bin\128.0.6613.85\Locales\ar.pak" />
+    <None Include="GoogleChromePortable\App\Chrome-bin\128.0.6613.85\Locales\bg.pak" />
+    <None Include="GoogleChromePortable\App\Chrome-bin\128.0.6613.85\Locales\bn.pak" />
+    <None Include="GoogleChromePortable\App\Chrome-bin\128.0.6613.85\Locales\ca.pak" />
+    <None Include="GoogleChromePortable\App\Chrome-bin\128.0.6613.85\Locales\cs.pak" />
+    <None Include="GoogleChromePortable\App\Chrome-bin\128.0.6613.85\Locales\da.pak" />
+    <None Include="GoogleChromePortable\App\Chrome-bin\128.0.6613.85\Locales\de.pak" />
+    <None Include="GoogleChromePortable\App\Chrome-bin\128.0.6613.85\Locales\el.pak" />
+    <None Include="GoogleChromePortable\App\Chrome-bin\128.0.6613.85\Locales\en-GB.pak" />
+    <None Include="GoogleChromePortable\App\Chrome-bin\128.0.6613.85\Locales\en-US.pak" />
+    <None Include="GoogleChromePortable\App\Chrome-bin\128.0.6613.85\Locales\es-419.pak" />
+    <None Include="GoogleChromePortable\App\Chrome-bin\128.0.6613.85\Locales\es.pak" />
+    <None Include="GoogleChromePortable\App\Chrome-bin\128.0.6613.85\Locales\et.pak" />
+    <None Include="GoogleChromePortable\App\Chrome-bin\128.0.6613.85\Locales\fa.pak" />
+    <None Include="GoogleChromePortable\App\Chrome-bin\128.0.6613.85\Locales\fi.pak" />
+    <None Include="GoogleChromePortable\App\Chrome-bin\128.0.6613.85\Locales\fil.pak" />
+    <None Include="GoogleChromePortable\App\Chrome-bin\128.0.6613.85\Locales\fr.pak" />
+    <None Include="GoogleChromePortable\App\Chrome-bin\128.0.6613.85\Locales\gu.pak" />
+    <None Include="GoogleChromePortable\App\Chrome-bin\128.0.6613.85\Locales\he.pak" />
+    <None Include="GoogleChromePortable\App\Chrome-bin\128.0.6613.85\Locales\hi.pak" />
+    <None Include="GoogleChromePortable\App\Chrome-bin\128.0.6613.85\Locales\hr.pak" />
+    <None Include="GoogleChromePortable\App\Chrome-bin\128.0.6613.85\Locales\hu.pak" />
+    <None Include="GoogleChromePortable\App\Chrome-bin\128.0.6613.85\Locales\id.pak" />
+    <None Include="GoogleChromePortable\App\Chrome-bin\128.0.6613.85\Locales\it.pak" />
+    <None Include="GoogleChromePortable\App\Chrome-bin\128.0.6613.85\Locales\ja.pak" />
+    <None Include="GoogleChromePortable\App\Chrome-bin\128.0.6613.85\Locales\kn.pak" />
+    <None Include="GoogleChromePortable\App\Chrome-bin\128.0.6613.85\Locales\ko.pak" />
+    <None Include="GoogleChromePortable\App\Chrome-bin\128.0.6613.85\Locales\lt.pak" />
+    <None Include="GoogleChromePortable\App\Chrome-bin\128.0.6613.85\Locales\lv.pak" />
+    <None Include="GoogleChromePortable\App\Chrome-bin\128.0.6613.85\Locales\ml.pak" />
+    <None Include="GoogleChromePortable\App\Chrome-bin\128.0.6613.85\Locales\mr.pak" />
+    <None Include="GoogleChromePortable\App\Chrome-bin\128.0.6613.85\Locales\ms.pak" />
+    <None Include="GoogleChromePortable\App\Chrome-bin\128.0.6613.85\Locales\nb.pak" />
+    <None Include="GoogleChromePortable\App\Chrome-bin\128.0.6613.85\Locales\nl.pak" />
+    <None Include="GoogleChromePortable\App\Chrome-bin\128.0.6613.85\Locales\pl.pak" />
+    <None Include="GoogleChromePortable\App\Chrome-bin\128.0.6613.85\Locales\pt-BR.pak" />
+    <None Include="GoogleChromePortable\App\Chrome-bin\128.0.6613.85\Locales\pt-PT.pak" />
+    <None Include="GoogleChromePortable\App\Chrome-bin\128.0.6613.85\Locales\ro.pak" />
+    <None Include="GoogleChromePortable\App\Chrome-bin\128.0.6613.85\Locales\ru.pak" />
+    <None Include="GoogleChromePortable\App\Chrome-bin\128.0.6613.85\Locales\sk.pak" />
+    <None Include="GoogleChromePortable\App\Chrome-bin\128.0.6613.85\Locales\sl.pak" />
+    <None Include="GoogleChromePortable\App\Chrome-bin\128.0.6613.85\Locales\sr.pak" />
+    <None Include="GoogleChromePortable\App\Chrome-bin\128.0.6613.85\Locales\sv.pak" />
+    <None Include="GoogleChromePortable\App\Chrome-bin\128.0.6613.85\Locales\sw.pak" />
+    <None Include="GoogleChromePortable\App\Chrome-bin\128.0.6613.85\Locales\ta.pak" />
+    <None Include="GoogleChromePortable\App\Chrome-bin\128.0.6613.85\Locales\te.pak" />
+    <None Include="GoogleChromePortable\App\Chrome-bin\128.0.6613.85\Locales\th.pak" />
+    <None Include="GoogleChromePortable\App\Chrome-bin\128.0.6613.85\Locales\tr.pak" />
+    <None Include="GoogleChromePortable\App\Chrome-bin\128.0.6613.85\Locales\uk.pak" />
+    <None Include="GoogleChromePortable\App\Chrome-bin\128.0.6613.85\Locales\ur.pak" />
+    <None Include="GoogleChromePortable\App\Chrome-bin\128.0.6613.85\Locales\vi.pak" />
+    <None Include="GoogleChromePortable\App\Chrome-bin\128.0.6613.85\Locales\zh-CN.pak" />
+    <None Include="GoogleChromePortable\App\Chrome-bin\128.0.6613.85\Locales\zh-TW.pak" />
+    <None Include="GoogleChromePortable\App\Chrome-bin\128.0.6613.85\MEIPreload\manifest.json" />
+    <None Include="GoogleChromePortable\App\Chrome-bin\128.0.6613.85\MEIPreload\preloaded_data.pb" />
+    <None Include="GoogleChromePortable\App\Chrome-bin\128.0.6613.85\PrivacySandboxAttestationsPreloaded\manifest.json" />
+    <None Include="GoogleChromePortable\App\Chrome-bin\128.0.6613.85\PrivacySandboxAttestationsPreloaded\privacy-sandbox-attestations.dat" />
+    <None Include="GoogleChromePortable\App\Chrome-bin\128.0.6613.85\resources.pak" />
+    <None Include="GoogleChromePortable\App\Chrome-bin\128.0.6613.85\v8_context_snapshot.bin" />
+    <None Include="GoogleChromePortable\App\Chrome-bin\128.0.6613.85\vk_swiftshader_icd.json" />
+    <None Include="GoogleChromePortable\App\Chrome-bin\128.0.6613.85\WidevineCdm\LICENSE" />
+    <None Include="GoogleChromePortable\App\Chrome-bin\128.0.6613.85\WidevineCdm\manifest.json" />
+    <None Include="GoogleChromePortable\App\Chrome-bin\128.0.6613.85\WidevineCdm\_platform_specific\win_x86\widevinecdm.dll.sig" />
+    <None Include="GoogleChromePortable\App\Chrome-bin\Dictionaries\en-US-10-1.bdic" />
+    <None Include="GoogleChromePortable\App\Chrome-bin\Dictionaries\es-ES-3-0.bdic" />
+    <None Include="GoogleChromePortable\App\Chrome-bin\First Run" />
+    <None Include="GoogleChromePortable\App\DefaultData\profile\Default\Bookmarks" />
+    <None Include="GoogleChromePortable\App\DefaultData\profile\Default\Favicons" />
+    <None Include="GoogleChromePortable\App\DefaultData\profile\Default\History" />
+    <None Include="GoogleChromePortable\App\DefaultData\profile\Default\Preferences" />
+    <None Include="GoogleChromePortable\App\DefaultData\profile\Default\Top Sites" />
+    <None Include="GoogleChromePortable\App\DefaultData\profile\Default\Web Data" />
+    <None Include="GoogleChromePortable\Data\PortableApps.comInstaller\license.ini" />
+    <None Include="GoogleChromePortable\Data\profile\BrowserMetrics\BrowserMetrics-66CF862B-2F70.pma" />
+    <None Include="GoogleChromePortable\Data\profile\Crashpad\metadata" />
+    <None Include="GoogleChromePortable\Data\profile\Crashpad\settings.dat" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Affiliation Database" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Affiliation Database-journal" />
+    <None Include="GoogleChromePortable\Data\profile\Default\AutofillStrikeDatabase\LOCK" />
+    <None Include="GoogleChromePortable\Data\profile\Default\AutofillStrikeDatabase\LOG" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Bookmarks" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Bookmarks.bak" />
+    <None Include="GoogleChromePortable\Data\profile\Default\BrowsingTopicsSiteData" />
+    <None Include="GoogleChromePortable\Data\profile\Default\BrowsingTopicsSiteData-journal" />
+    <None Include="GoogleChromePortable\Data\profile\Default\BrowsingTopicsState" />
+    <None Include="GoogleChromePortable\Data\profile\Default\BudgetDatabase\LOCK" />
+    <None Include="GoogleChromePortable\Data\profile\Default\BudgetDatabase\LOG" />
+    <None Include="GoogleChromePortable\Data\profile\Default\chrome_cart_db\LOCK" />
+    <None Include="GoogleChromePortable\Data\profile\Default\chrome_cart_db\LOG" />
+    <None Include="GoogleChromePortable\Data\profile\Default\ClientCertificates\LOCK" />
+    <None Include="GoogleChromePortable\Data\profile\Default\ClientCertificates\LOG" />
+    <None Include="GoogleChromePortable\Data\profile\Default\commerce_subscription_db\LOCK" />
+    <None Include="GoogleChromePortable\Data\profile\Default\commerce_subscription_db\LOG" />
+    <None Include="GoogleChromePortable\Data\profile\Default\coupon_db\LOCK" />
+    <None Include="GoogleChromePortable\Data\profile\Default\coupon_db\LOG" />
+    <None Include="GoogleChromePortable\Data\profile\Default\DawnGraphiteCache\data_0" />
+    <None Include="GoogleChromePortable\Data\profile\Default\DawnGraphiteCache\data_1" />
+    <None Include="GoogleChromePortable\Data\profile\Default\DawnGraphiteCache\data_2" />
+    <None Include="GoogleChromePortable\Data\profile\Default\DawnGraphiteCache\data_3" />
+    <None Include="GoogleChromePortable\Data\profile\Default\DawnGraphiteCache\index" />
+    <None Include="GoogleChromePortable\Data\profile\Default\DawnWebGPUCache\data_0" />
+    <None Include="GoogleChromePortable\Data\profile\Default\DawnWebGPUCache\data_1" />
+    <None Include="GoogleChromePortable\Data\profile\Default\DawnWebGPUCache\data_2" />
+    <None Include="GoogleChromePortable\Data\profile\Default\DawnWebGPUCache\data_3" />
+    <None Include="GoogleChromePortable\Data\profile\Default\DawnWebGPUCache\index" />
+    <None Include="GoogleChromePortable\Data\profile\Default\DIPS" />
+    <None Include="GoogleChromePortable\Data\profile\Default\DIPS-journal" />
+    <None Include="GoogleChromePortable\Data\profile\Default\discounts_db\LOCK" />
+    <None Include="GoogleChromePortable\Data\profile\Default\discounts_db\LOG" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Download Service\EntryDB\LOCK" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Download Service\EntryDB\LOG" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Extension Rules\000003.log" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Extension Rules\CURRENT" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Extension Rules\LOCK" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Extension Rules\LOG" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Extension Rules\MANIFEST-000001" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Extension Scripts\000003.log" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Extension Scripts\CURRENT" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Extension Scripts\LOCK" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Extension Scripts\LOG" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Extension Scripts\MANIFEST-000001" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Extension State\000003.log" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Extension State\CURRENT" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Extension State\LOCK" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Extension State\LOG" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Extension State\MANIFEST-000001" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Extensions\nmmhkkegccagdldgiimedpiccmgmieda\1.0.0.6_0\manifest.json" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Extensions\nmmhkkegccagdldgiimedpiccmgmieda\1.0.0.6_0\_locales\bg\messages.json" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Extensions\nmmhkkegccagdldgiimedpiccmgmieda\1.0.0.6_0\_locales\ca\messages.json" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Extensions\nmmhkkegccagdldgiimedpiccmgmieda\1.0.0.6_0\_locales\cs\messages.json" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Extensions\nmmhkkegccagdldgiimedpiccmgmieda\1.0.0.6_0\_locales\da\messages.json" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Extensions\nmmhkkegccagdldgiimedpiccmgmieda\1.0.0.6_0\_locales\de\messages.json" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Extensions\nmmhkkegccagdldgiimedpiccmgmieda\1.0.0.6_0\_locales\el\messages.json" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Extensions\nmmhkkegccagdldgiimedpiccmgmieda\1.0.0.6_0\_locales\en\messages.json" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Extensions\nmmhkkegccagdldgiimedpiccmgmieda\1.0.0.6_0\_locales\en_GB\messages.json" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Extensions\nmmhkkegccagdldgiimedpiccmgmieda\1.0.0.6_0\_locales\es\messages.json" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Extensions\nmmhkkegccagdldgiimedpiccmgmieda\1.0.0.6_0\_locales\es_419\messages.json" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Extensions\nmmhkkegccagdldgiimedpiccmgmieda\1.0.0.6_0\_locales\et\messages.json" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Extensions\nmmhkkegccagdldgiimedpiccmgmieda\1.0.0.6_0\_locales\fil\messages.json" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Extensions\nmmhkkegccagdldgiimedpiccmgmieda\1.0.0.6_0\_locales\fi\messages.json" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Extensions\nmmhkkegccagdldgiimedpiccmgmieda\1.0.0.6_0\_locales\fr\messages.json" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Extensions\nmmhkkegccagdldgiimedpiccmgmieda\1.0.0.6_0\_locales\hi\messages.json" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Extensions\nmmhkkegccagdldgiimedpiccmgmieda\1.0.0.6_0\_locales\hr\messages.json" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Extensions\nmmhkkegccagdldgiimedpiccmgmieda\1.0.0.6_0\_locales\hu\messages.json" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Extensions\nmmhkkegccagdldgiimedpiccmgmieda\1.0.0.6_0\_locales\id\messages.json" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Extensions\nmmhkkegccagdldgiimedpiccmgmieda\1.0.0.6_0\_locales\it\messages.json" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Extensions\nmmhkkegccagdldgiimedpiccmgmieda\1.0.0.6_0\_locales\ja\messages.json" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Extensions\nmmhkkegccagdldgiimedpiccmgmieda\1.0.0.6_0\_locales\ko\messages.json" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Extensions\nmmhkkegccagdldgiimedpiccmgmieda\1.0.0.6_0\_locales\lt\messages.json" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Extensions\nmmhkkegccagdldgiimedpiccmgmieda\1.0.0.6_0\_locales\lv\messages.json" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Extensions\nmmhkkegccagdldgiimedpiccmgmieda\1.0.0.6_0\_locales\nb\messages.json" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Extensions\nmmhkkegccagdldgiimedpiccmgmieda\1.0.0.6_0\_locales\nl\messages.json" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Extensions\nmmhkkegccagdldgiimedpiccmgmieda\1.0.0.6_0\_locales\pl\messages.json" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Extensions\nmmhkkegccagdldgiimedpiccmgmieda\1.0.0.6_0\_locales\pt_BR\messages.json" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Extensions\nmmhkkegccagdldgiimedpiccmgmieda\1.0.0.6_0\_locales\pt_PT\messages.json" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Extensions\nmmhkkegccagdldgiimedpiccmgmieda\1.0.0.6_0\_locales\ro\messages.json" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Extensions\nmmhkkegccagdldgiimedpiccmgmieda\1.0.0.6_0\_locales\ru\messages.json" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Extensions\nmmhkkegccagdldgiimedpiccmgmieda\1.0.0.6_0\_locales\sk\messages.json" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Extensions\nmmhkkegccagdldgiimedpiccmgmieda\1.0.0.6_0\_locales\sl\messages.json" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Extensions\nmmhkkegccagdldgiimedpiccmgmieda\1.0.0.6_0\_locales\sr\messages.json" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Extensions\nmmhkkegccagdldgiimedpiccmgmieda\1.0.0.6_0\_locales\sv\messages.json" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Extensions\nmmhkkegccagdldgiimedpiccmgmieda\1.0.0.6_0\_locales\th\messages.json" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Extensions\nmmhkkegccagdldgiimedpiccmgmieda\1.0.0.6_0\_locales\tr\messages.json" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Extensions\nmmhkkegccagdldgiimedpiccmgmieda\1.0.0.6_0\_locales\uk\messages.json" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Extensions\nmmhkkegccagdldgiimedpiccmgmieda\1.0.0.6_0\_locales\vi\messages.json" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Extensions\nmmhkkegccagdldgiimedpiccmgmieda\1.0.0.6_0\_locales\zh_CN\messages.json" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Extensions\nmmhkkegccagdldgiimedpiccmgmieda\1.0.0.6_0\_locales\zh_TW\messages.json" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Extensions\nmmhkkegccagdldgiimedpiccmgmieda\1.0.0.6_0\_metadata\computed_hashes.json" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Extensions\nmmhkkegccagdldgiimedpiccmgmieda\1.0.0.6_0\_metadata\verified_contents.json" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Favicons" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Favicons-journal" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Feature Engagement Tracker\AvailabilityDB\LOCK" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Feature Engagement Tracker\AvailabilityDB\LOG" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Feature Engagement Tracker\EventDB\LOCK" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Feature Engagement Tracker\EventDB\LOG" />
+    <None Include="GoogleChromePortable\Data\profile\Default\GCM Store\Encryption\000003.log" />
+    <None Include="GoogleChromePortable\Data\profile\Default\GCM Store\Encryption\CURRENT" />
+    <None Include="GoogleChromePortable\Data\profile\Default\GCM Store\Encryption\LOCK" />
+    <None Include="GoogleChromePortable\Data\profile\Default\GCM Store\Encryption\LOG" />
+    <None Include="GoogleChromePortable\Data\profile\Default\GCM Store\Encryption\MANIFEST-000001" />
+    <None Include="GoogleChromePortable\Data\profile\Default\GPUCache\data_0" />
+    <None Include="GoogleChromePortable\Data\profile\Default\GPUCache\data_1" />
+    <None Include="GoogleChromePortable\Data\profile\Default\GPUCache\data_2" />
+    <None Include="GoogleChromePortable\Data\profile\Default\GPUCache\data_3" />
+    <None Include="GoogleChromePortable\Data\profile\Default\GPUCache\index" />
+    <None Include="GoogleChromePortable\Data\profile\Default\heavy_ad_intervention_opt_out.db" />
+    <None Include="GoogleChromePortable\Data\profile\Default\heavy_ad_intervention_opt_out.db-journal" />
+    <None Include="GoogleChromePortable\Data\profile\Default\History" />
+    <None Include="GoogleChromePortable\Data\profile\Default\History-journal" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Local Storage\leveldb\000003.log" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Local Storage\leveldb\CURRENT" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Local Storage\leveldb\LOCK" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Local Storage\leveldb\LOG" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Local Storage\leveldb\MANIFEST-000001" />
+    <None Include="GoogleChromePortable\Data\profile\Default\LOCK" />
+    <None Include="GoogleChromePortable\Data\profile\Default\LOG" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Login Data" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Login Data For Account" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Login Data For Account-journal" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Login Data-journal" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Network Action Predictor" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Network Action Predictor-journal" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Network\Cookies" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Network\Cookies-journal" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Network\Network Persistent State" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Network\NetworkDataMigrated" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Network\Reporting and NEL" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Network\Reporting and NEL-journal" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Network\TransportSecurity" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Network\Trust Tokens" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Network\Trust Tokens-journal" />
+    <None Include="GoogleChromePortable\Data\profile\Default\optimization_guide_hint_cache_store\LOCK" />
+    <None Include="GoogleChromePortable\Data\profile\Default\optimization_guide_hint_cache_store\LOG" />
+    <None Include="GoogleChromePortable\Data\profile\Default\parcel_tracking_db\LOCK" />
+    <None Include="GoogleChromePortable\Data\profile\Default\parcel_tracking_db\LOG" />
+    <None Include="GoogleChromePortable\Data\profile\Default\PersistentOriginTrials\LOCK" />
+    <None Include="GoogleChromePortable\Data\profile\Default\PersistentOriginTrials\LOG" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Preferences" />
+    <None Include="GoogleChromePortable\Data\profile\Default\PreferredApps" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Safe Browsing Network\NetworkDataMigrated" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Safe Browsing Network\Safe Browsing Cookies" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Safe Browsing Network\Safe Browsing Cookies-journal" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Search Logos\dark_logo" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Search Logos\logo" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Search Logos\metadata" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Secure Preferences" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Segmentation Platform\SegmentInfoDB\LOCK" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Segmentation Platform\SegmentInfoDB\LOG" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Segmentation Platform\SignalDB\LOCK" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Segmentation Platform\SignalDB\LOG" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Segmentation Platform\SignalStorageConfigDB\LOCK" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Segmentation Platform\SignalStorageConfigDB\LOG" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Session Storage\000003.log" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Session Storage\CURRENT" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Session Storage\LOCK" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Session Storage\LOG" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Session Storage\MANIFEST-000001" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Sessions\Session_13369349942306208" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Shared Dictionary\cache\index" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Shared Dictionary\cache\index-dir\the-real-index" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Shared Dictionary\db" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Shared Dictionary\db-journal" />
+    <None Include="GoogleChromePortable\Data\profile\Default\SharedStorage" />
+    <None Include="GoogleChromePortable\Data\profile\Default\shared_proto_db\000003.log" />
+    <None Include="GoogleChromePortable\Data\profile\Default\shared_proto_db\CURRENT" />
+    <None Include="GoogleChromePortable\Data\profile\Default\shared_proto_db\LOCK" />
+    <None Include="GoogleChromePortable\Data\profile\Default\shared_proto_db\LOG" />
+    <None Include="GoogleChromePortable\Data\profile\Default\shared_proto_db\MANIFEST-000001" />
+    <None Include="GoogleChromePortable\Data\profile\Default\shared_proto_db\metadata\000003.log" />
+    <None Include="GoogleChromePortable\Data\profile\Default\shared_proto_db\metadata\CURRENT" />
+    <None Include="GoogleChromePortable\Data\profile\Default\shared_proto_db\metadata\LOCK" />
+    <None Include="GoogleChromePortable\Data\profile\Default\shared_proto_db\metadata\LOG" />
+    <None Include="GoogleChromePortable\Data\profile\Default\shared_proto_db\metadata\MANIFEST-000001" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Shortcuts" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Shortcuts-journal" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Site Characteristics Database\000003.log" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Site Characteristics Database\CURRENT" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Site Characteristics Database\LOCK" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Site Characteristics Database\LOG" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Site Characteristics Database\MANIFEST-000001" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Storage\ext\nmmhkkegccagdldgiimedpiccmgmieda\def\DawnGraphiteCache\data_0" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Storage\ext\nmmhkkegccagdldgiimedpiccmgmieda\def\DawnGraphiteCache\data_1" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Storage\ext\nmmhkkegccagdldgiimedpiccmgmieda\def\DawnGraphiteCache\data_2" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Storage\ext\nmmhkkegccagdldgiimedpiccmgmieda\def\DawnGraphiteCache\data_3" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Storage\ext\nmmhkkegccagdldgiimedpiccmgmieda\def\DawnGraphiteCache\index" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Storage\ext\nmmhkkegccagdldgiimedpiccmgmieda\def\DawnWebGPUCache\data_0" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Storage\ext\nmmhkkegccagdldgiimedpiccmgmieda\def\DawnWebGPUCache\data_1" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Storage\ext\nmmhkkegccagdldgiimedpiccmgmieda\def\DawnWebGPUCache\data_2" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Storage\ext\nmmhkkegccagdldgiimedpiccmgmieda\def\DawnWebGPUCache\data_3" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Storage\ext\nmmhkkegccagdldgiimedpiccmgmieda\def\DawnWebGPUCache\index" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Storage\ext\nmmhkkegccagdldgiimedpiccmgmieda\def\GPUCache\data_0" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Storage\ext\nmmhkkegccagdldgiimedpiccmgmieda\def\GPUCache\data_1" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Storage\ext\nmmhkkegccagdldgiimedpiccmgmieda\def\GPUCache\data_2" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Storage\ext\nmmhkkegccagdldgiimedpiccmgmieda\def\GPUCache\data_3" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Storage\ext\nmmhkkegccagdldgiimedpiccmgmieda\def\GPUCache\index" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Storage\ext\nmmhkkegccagdldgiimedpiccmgmieda\def\Local Storage\leveldb\000003.log" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Storage\ext\nmmhkkegccagdldgiimedpiccmgmieda\def\Local Storage\leveldb\CURRENT" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Storage\ext\nmmhkkegccagdldgiimedpiccmgmieda\def\Local Storage\leveldb\LOCK" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Storage\ext\nmmhkkegccagdldgiimedpiccmgmieda\def\Local Storage\leveldb\LOG" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Storage\ext\nmmhkkegccagdldgiimedpiccmgmieda\def\Local Storage\leveldb\MANIFEST-000001" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Storage\ext\nmmhkkegccagdldgiimedpiccmgmieda\def\Network\Network Persistent State" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Storage\ext\nmmhkkegccagdldgiimedpiccmgmieda\def\Network\NetworkDataMigrated" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Storage\ext\nmmhkkegccagdldgiimedpiccmgmieda\def\Network\Trust Tokens" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Storage\ext\nmmhkkegccagdldgiimedpiccmgmieda\def\Network\Trust Tokens-journal" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Storage\ext\nmmhkkegccagdldgiimedpiccmgmieda\def\Session Storage\000003.log" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Storage\ext\nmmhkkegccagdldgiimedpiccmgmieda\def\Session Storage\CURRENT" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Storage\ext\nmmhkkegccagdldgiimedpiccmgmieda\def\Session Storage\LOCK" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Storage\ext\nmmhkkegccagdldgiimedpiccmgmieda\def\Session Storage\LOG" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Storage\ext\nmmhkkegccagdldgiimedpiccmgmieda\def\Session Storage\MANIFEST-000001" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Storage\ext\nmmhkkegccagdldgiimedpiccmgmieda\def\Shared Dictionary\cache\index" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Storage\ext\nmmhkkegccagdldgiimedpiccmgmieda\def\Shared Dictionary\cache\index-dir\the-real-index" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Storage\ext\nmmhkkegccagdldgiimedpiccmgmieda\def\Shared Dictionary\db" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Storage\ext\nmmhkkegccagdldgiimedpiccmgmieda\def\Shared Dictionary\db-journal" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Sync Data\LevelDB\000003.log" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Sync Data\LevelDB\CURRENT" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Sync Data\LevelDB\LOCK" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Sync Data\LevelDB\LOG" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Sync Data\LevelDB\MANIFEST-000001" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Top Sites" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Top Sites-journal" />
+    <None Include="GoogleChromePortable\Data\profile\Default\trusted_vault.pb" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Visited Links" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Web Data" />
+    <None Include="GoogleChromePortable\Data\profile\Default\Web Data-journal" />
+    <None Include="GoogleChromePortable\Data\profile\Default\WebStorage\QuotaManager" />
+    <None Include="GoogleChromePortable\Data\profile\Default\WebStorage\QuotaManager-journal" />
+    <None Include="GoogleChromePortable\Data\profile\First Run" />
+    <None Include="GoogleChromePortable\Data\profile\first_party_sets.db" />
+    <None Include="GoogleChromePortable\Data\profile\first_party_sets.db-journal" />
+    <None Include="GoogleChromePortable\Data\profile\GraphiteDawnCache\data_0" />
+    <None Include="GoogleChromePortable\Data\profile\GraphiteDawnCache\data_1" />
+    <None Include="GoogleChromePortable\Data\profile\GraphiteDawnCache\data_2" />
+    <None Include="GoogleChromePortable\Data\profile\GraphiteDawnCache\data_3" />
+    <None Include="GoogleChromePortable\Data\profile\GraphiteDawnCache\index" />
+    <None Include="GoogleChromePortable\Data\profile\GrShaderCache\data_0" />
+    <None Include="GoogleChromePortable\Data\profile\GrShaderCache\data_1" />
+    <None Include="GoogleChromePortable\Data\profile\GrShaderCache\data_2" />
+    <None Include="GoogleChromePortable\Data\profile\GrShaderCache\data_3" />
+    <None Include="GoogleChromePortable\Data\profile\GrShaderCache\index" />
+    <None Include="GoogleChromePortable\Data\profile\Last Browser" />
+    <None Include="GoogleChromePortable\Data\profile\Last Version" />
+    <None Include="GoogleChromePortable\Data\profile\Local State" />
+    <None Include="GoogleChromePortable\Data\profile\optimization_guide_model_store\15\EFB5C153BB14D509\EC5D5BE73A65DC02\model-info.pb" />
+    <None Include="GoogleChromePortable\Data\profile\optimization_guide_model_store\15\EFB5C153BB14D509\EC5D5BE73A65DC02\model.tflite" />
+    <None Include="GoogleChromePortable\Data\profile\optimization_guide_model_store\15\EFB5C153BB14D509\EC5D5BE73A65DC02\override_list.pb.gz" />
+    <None Include="GoogleChromePortable\Data\profile\optimization_guide_model_store\20\EFB5C153BB14D509\ED567AABEFA8530F\model-info.pb" />
+    <None Include="GoogleChromePortable\Data\profile\optimization_guide_model_store\20\EFB5C153BB14D509\ED567AABEFA8530F\model.tflite" />
+    <None Include="GoogleChromePortable\Data\profile\optimization_guide_model_store\25\EFB5C153BB14D509\4C8B1DD8A4E888E2\model-info.pb" />
+    <None Include="GoogleChromePortable\Data\profile\optimization_guide_model_store\25\EFB5C153BB14D509\4C8B1DD8A4E888E2\model.tflite" />
+    <None Include="GoogleChromePortable\Data\profile\optimization_guide_model_store\25\EFB5C153BB14D509\4C8B1DD8A4E888E2\visual_model_desktop.tflite" />
+    <None Include="GoogleChromePortable\Data\profile\optimization_guide_model_store\26\EFB5C153BB14D509\137BCCB530CF8C3F\model-info.pb" />
+    <None Include="GoogleChromePortable\Data\profile\optimization_guide_model_store\26\EFB5C153BB14D509\137BCCB530CF8C3F\model.tflite" />
+    <None Include="GoogleChromePortable\Data\profile\optimization_guide_model_store\2\EFB5C153BB14D509\588B551D8B954E20\model-info.pb" />
+    <None Include="GoogleChromePortable\Data\profile\optimization_guide_model_store\2\EFB5C153BB14D509\588B551D8B954E20\model.tflite" />
+    <None Include="GoogleChromePortable\Data\profile\optimization_guide_model_store\31\EFB5C153BB14D509\95FBD94EE1A3123A\model-info.pb" />
+    <None Include="GoogleChromePortable\Data\profile\optimization_guide_model_store\31\EFB5C153BB14D509\95FBD94EE1A3123A\model.tflite" />
+    <None Include="GoogleChromePortable\Data\profile\optimization_guide_model_store\32\EFB5C153BB14D509\10DBCBA032D07783\model-info.pb" />
+    <None Include="GoogleChromePortable\Data\profile\optimization_guide_model_store\32\EFB5C153BB14D509\10DBCBA032D07783\model.tflite" />
+    <None Include="GoogleChromePortable\Data\profile\optimization_guide_model_store\34\EFB5C153BB14D509\ACF122FCB98C9247\model-info.pb" />
+    <None Include="GoogleChromePortable\Data\profile\optimization_guide_model_store\34\EFB5C153BB14D509\ACF122FCB98C9247\model.tflite" />
+    <None Include="GoogleChromePortable\Data\profile\optimization_guide_model_store\9\EFB5C153BB14D509\9BA50C4F9EEF38F6\model-info.pb" />
+    <None Include="GoogleChromePortable\Data\profile\optimization_guide_model_store\9\EFB5C153BB14D509\9BA50C4F9EEF38F6\model.tflite" />
+    <None Include="GoogleChromePortable\Data\profile\segmentation_platform\ukm_db" />
+    <None Include="GoogleChromePortable\Data\profile\segmentation_platform\ukm_db-journal" />
+    <None Include="GoogleChromePortable\Data\profile\ShaderCache\data_0" />
+    <None Include="GoogleChromePortable\Data\profile\ShaderCache\data_1" />
+    <None Include="GoogleChromePortable\Data\profile\ShaderCache\data_2" />
+    <None Include="GoogleChromePortable\Data\profile\ShaderCache\data_3" />
+    <None Include="GoogleChromePortable\Data\profile\ShaderCache\index" />
+    <None Include="GoogleChromePortable\Data\profile\Variations" />
+    <None Include="GoogleChromePortable\DKNLFMJAANFBLGFDFEBHIJALFMHMJJJO_0_4_12_0.crx" />
+    <None Include="GoogleChromePortable\Other\Source\GoogleChromePortable.ini" />
+    <None Include="GoogleChromePortable\Other\Source\PortableApps.comInstallerCustom.nsh" />
+    <None Include="GoogleChromePortable\Other\Source\SuppressUnsupportedOSWarning.reg" />
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Connected Services\" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadataStorage Include="Connected Services\wsAutorizacionProd\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Connected Services\wsAutorizacionProd\configuration91.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Connected Services\wsAutorizacionProd\configuration.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Connected Services\wsAutorizacionProd\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <BootstrapperPackage Include=".NETFramework,Version=v4.5.2">
+      <Visible>False</Visible>
+      <ProductName>Microsoft .NET Framework 4.5.2 %28x86 y x64%29</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="GoogleChromePortable\App\AppInfo\appicon.ico" />
+    <Content Include="GoogleChromePortable\App\AppInfo\appicon_128.png" />
+    <Content Include="GoogleChromePortable\App\AppInfo\appicon_16.png" />
+    <Content Include="GoogleChromePortable\App\AppInfo\appicon_256.png" />
+    <Content Include="GoogleChromePortable\App\AppInfo\appicon_32.png" />
+    <Content Include="GoogleChromePortable\App\AppInfo\appicon_75.png" />
+    <Content Include="GoogleChromePortable\App\AppInfo\EULA.txt" />
+    <Content Include="GoogleChromePortable\App\Chrome-bin\128.0.6613.85\chrome.dll" />
+    <Content Include="GoogleChromePortable\App\Chrome-bin\128.0.6613.85\chrome_elf.dll" />
+    <Content Include="GoogleChromePortable\App\Chrome-bin\128.0.6613.85\chrome_pwa_launcher.exe" />
+    <Content Include="GoogleChromePortable\App\Chrome-bin\128.0.6613.85\chrome_wer.dll" />
+    <Content Include="GoogleChromePortable\App\Chrome-bin\128.0.6613.85\d3dcompiler_47.dll" />
+    <Content Include="GoogleChromePortable\App\Chrome-bin\128.0.6613.85\elevation_service.exe" />
+    <Content Include="GoogleChromePortable\App\Chrome-bin\128.0.6613.85\eventlog_provider.dll" />
+    <Content Include="GoogleChromePortable\App\Chrome-bin\128.0.6613.85\libEGL.dll" />
+    <Content Include="GoogleChromePortable\App\Chrome-bin\128.0.6613.85\libGLESv2.dll" />
+    <Content Include="GoogleChromePortable\App\Chrome-bin\128.0.6613.85\mojo_core.dll" />
+    <Content Include="GoogleChromePortable\App\Chrome-bin\128.0.6613.85\notification_helper.exe" />
+    <Content Include="GoogleChromePortable\App\Chrome-bin\128.0.6613.85\optimization_guide_internal.dll" />
+    <Content Include="GoogleChromePortable\App\Chrome-bin\128.0.6613.85\os_update_handler.exe" />
+    <Content Include="GoogleChromePortable\App\Chrome-bin\128.0.6613.85\VisualElements\Logo.png" />
+    <Content Include="GoogleChromePortable\App\Chrome-bin\128.0.6613.85\VisualElements\LogoBeta.png" />
+    <Content Include="GoogleChromePortable\App\Chrome-bin\128.0.6613.85\VisualElements\LogoCanary.png" />
+    <Content Include="GoogleChromePortable\App\Chrome-bin\128.0.6613.85\VisualElements\LogoDev.png" />
+    <Content Include="GoogleChromePortable\App\Chrome-bin\128.0.6613.85\VisualElements\SmallLogo.png" />
+    <Content Include="GoogleChromePortable\App\Chrome-bin\128.0.6613.85\VisualElements\SmallLogoBeta.png" />
+    <Content Include="GoogleChromePortable\App\Chrome-bin\128.0.6613.85\VisualElements\SmallLogoCanary.png" />
+    <Content Include="GoogleChromePortable\App\Chrome-bin\128.0.6613.85\VisualElements\SmallLogoDev.png" />
+    <Content Include="GoogleChromePortable\App\Chrome-bin\128.0.6613.85\vk_swiftshader.dll" />
+    <Content Include="GoogleChromePortable\App\Chrome-bin\128.0.6613.85\vulkan-1.dll" />
+    <Content Include="GoogleChromePortable\App\Chrome-bin\128.0.6613.85\WidevineCdm\_platform_specific\win_x86\widevinecdm.dll" />
+    <Content Include="GoogleChromePortable\App\Chrome-bin\chrome.exe" />
+    <Content Include="GoogleChromePortable\App\Chrome-bin\chrome_proxy.exe" />
+    <Content Include="GoogleChromePortable\App\Readme.txt" />
+    <Content Include="GoogleChromePortable\chromedriver.exe" />
+    <Content Include="GoogleChromePortable\Data\profile\Avatars\avatar_generic.png" />
+    <Content Include="GoogleChromePortable\Data\profile\Default\Extensions\nmmhkkegccagdldgiimedpiccmgmieda\1.0.0.6_0\craw_background.js" />
+    <Content Include="GoogleChromePortable\Data\profile\Default\Extensions\nmmhkkegccagdldgiimedpiccmgmieda\1.0.0.6_0\craw_window.js" />
+    <Content Include="GoogleChromePortable\Data\profile\Default\Extensions\nmmhkkegccagdldgiimedpiccmgmieda\1.0.0.6_0\css\craw_window.css" />
+    <Content Include="GoogleChromePortable\Data\profile\Default\Extensions\nmmhkkegccagdldgiimedpiccmgmieda\1.0.0.6_0\html\craw_window.html" />
+    <Content Include="GoogleChromePortable\Data\profile\Default\Extensions\nmmhkkegccagdldgiimedpiccmgmieda\1.0.0.6_0\images\flapper.gif" />
+    <Content Include="GoogleChromePortable\Data\profile\Default\Extensions\nmmhkkegccagdldgiimedpiccmgmieda\1.0.0.6_0\images\icon_128.png" />
+    <Content Include="GoogleChromePortable\Data\profile\Default\Extensions\nmmhkkegccagdldgiimedpiccmgmieda\1.0.0.6_0\images\icon_16.png" />
+    <Content Include="GoogleChromePortable\Data\profile\Default\Extensions\nmmhkkegccagdldgiimedpiccmgmieda\1.0.0.6_0\images\topbar_floating_button.png" />
+    <Content Include="GoogleChromePortable\Data\profile\Default\Extensions\nmmhkkegccagdldgiimedpiccmgmieda\1.0.0.6_0\images\topbar_floating_button_close.png" />
+    <Content Include="GoogleChromePortable\Data\profile\Default\Extensions\nmmhkkegccagdldgiimedpiccmgmieda\1.0.0.6_0\images\topbar_floating_button_hover.png" />
+    <Content Include="GoogleChromePortable\Data\profile\Default\Extensions\nmmhkkegccagdldgiimedpiccmgmieda\1.0.0.6_0\images\topbar_floating_button_maximize.png" />
+    <Content Include="GoogleChromePortable\Data\profile\Default\Extensions\nmmhkkegccagdldgiimedpiccmgmieda\1.0.0.6_0\images\topbar_floating_button_pressed.png" />
+    <Content Include="GoogleChromePortable\Data\profile\Default\Web Applications\Manifest Resources\aghbiahbpaijignceidepookljebhfak\Icons\128.png" />
+    <Content Include="GoogleChromePortable\Data\profile\Default\Web Applications\Manifest Resources\aghbiahbpaijignceidepookljebhfak\Icons\192.png" />
+    <Content Include="GoogleChromePortable\Data\profile\Default\Web Applications\Manifest Resources\aghbiahbpaijignceidepookljebhfak\Icons\256.png" />
+    <Content Include="GoogleChromePortable\Data\profile\Default\Web Applications\Manifest Resources\aghbiahbpaijignceidepookljebhfak\Icons\32.png" />
+    <Content Include="GoogleChromePortable\Data\profile\Default\Web Applications\Manifest Resources\aghbiahbpaijignceidepookljebhfak\Icons\48.png" />
+    <Content Include="GoogleChromePortable\Data\profile\Default\Web Applications\Manifest Resources\aghbiahbpaijignceidepookljebhfak\Icons\64.png" />
+    <Content Include="GoogleChromePortable\Data\profile\Default\Web Applications\Manifest Resources\aghbiahbpaijignceidepookljebhfak\Icons\96.png" />
+    <Content Include="GoogleChromePortable\Data\profile\Default\Web Applications\Manifest Resources\agimnkijcaahngcdmfeangaknmldooml\Icons\128.png" />
+    <Content Include="GoogleChromePortable\Data\profile\Default\Web Applications\Manifest Resources\agimnkijcaahngcdmfeangaknmldooml\Icons\192.png" />
+    <Content Include="GoogleChromePortable\Data\profile\Default\Web Applications\Manifest Resources\agimnkijcaahngcdmfeangaknmldooml\Icons\256.png" />
+    <Content Include="GoogleChromePortable\Data\profile\Default\Web Applications\Manifest Resources\agimnkijcaahngcdmfeangaknmldooml\Icons\32.png" />
+    <Content Include="GoogleChromePortable\Data\profile\Default\Web Applications\Manifest Resources\agimnkijcaahngcdmfeangaknmldooml\Icons\48.png" />
+    <Content Include="GoogleChromePortable\Data\profile\Default\Web Applications\Manifest Resources\agimnkijcaahngcdmfeangaknmldooml\Icons\64.png" />
+    <Content Include="GoogleChromePortable\Data\profile\Default\Web Applications\Manifest Resources\agimnkijcaahngcdmfeangaknmldooml\Icons\96.png" />
+    <Content Include="GoogleChromePortable\Data\profile\Default\Web Applications\Manifest Resources\fhihpiojkbmbpdjeoajapmgkhlnakfjf\Icons\128.png" />
+    <Content Include="GoogleChromePortable\Data\profile\Default\Web Applications\Manifest Resources\fhihpiojkbmbpdjeoajapmgkhlnakfjf\Icons\192.png" />
+    <Content Include="GoogleChromePortable\Data\profile\Default\Web Applications\Manifest Resources\fhihpiojkbmbpdjeoajapmgkhlnakfjf\Icons\256.png" />
+    <Content Include="GoogleChromePortable\Data\profile\Default\Web Applications\Manifest Resources\fhihpiojkbmbpdjeoajapmgkhlnakfjf\Icons\32.png" />
+    <Content Include="GoogleChromePortable\Data\profile\Default\Web Applications\Manifest Resources\fhihpiojkbmbpdjeoajapmgkhlnakfjf\Icons\48.png" />
+    <Content Include="GoogleChromePortable\Data\profile\Default\Web Applications\Manifest Resources\fhihpiojkbmbpdjeoajapmgkhlnakfjf\Icons\64.png" />
+    <Content Include="GoogleChromePortable\Data\profile\Default\Web Applications\Manifest Resources\fhihpiojkbmbpdjeoajapmgkhlnakfjf\Icons\96.png" />
+    <Content Include="GoogleChromePortable\Data\profile\Default\Web Applications\Manifest Resources\fmgjjmmmlfnkbppncabfkddbjimcfncm\Icons\128.png" />
+    <Content Include="GoogleChromePortable\Data\profile\Default\Web Applications\Manifest Resources\fmgjjmmmlfnkbppncabfkddbjimcfncm\Icons\192.png" />
+    <Content Include="GoogleChromePortable\Data\profile\Default\Web Applications\Manifest Resources\fmgjjmmmlfnkbppncabfkddbjimcfncm\Icons\256.png" />
+    <Content Include="GoogleChromePortable\Data\profile\Default\Web Applications\Manifest Resources\fmgjjmmmlfnkbppncabfkddbjimcfncm\Icons\32.png" />
+    <Content Include="GoogleChromePortable\Data\profile\Default\Web Applications\Manifest Resources\fmgjjmmmlfnkbppncabfkddbjimcfncm\Icons\48.png" />
+    <Content Include="GoogleChromePortable\Data\profile\Default\Web Applications\Manifest Resources\fmgjjmmmlfnkbppncabfkddbjimcfncm\Icons\64.png" />
+    <Content Include="GoogleChromePortable\Data\profile\Default\Web Applications\Manifest Resources\fmgjjmmmlfnkbppncabfkddbjimcfncm\Icons\96.png" />
+    <Content Include="GoogleChromePortable\Data\profile\Default\Web Applications\Manifest Resources\kefjledonklijopmnomlcbpllchaibag\Icons\128.png" />
+    <Content Include="GoogleChromePortable\Data\profile\Default\Web Applications\Manifest Resources\kefjledonklijopmnomlcbpllchaibag\Icons\192.png" />
+    <Content Include="GoogleChromePortable\Data\profile\Default\Web Applications\Manifest Resources\kefjledonklijopmnomlcbpllchaibag\Icons\256.png" />
+    <Content Include="GoogleChromePortable\Data\profile\Default\Web Applications\Manifest Resources\kefjledonklijopmnomlcbpllchaibag\Icons\32.png" />
+    <Content Include="GoogleChromePortable\Data\profile\Default\Web Applications\Manifest Resources\kefjledonklijopmnomlcbpllchaibag\Icons\48.png" />
+    <Content Include="GoogleChromePortable\Data\profile\Default\Web Applications\Manifest Resources\kefjledonklijopmnomlcbpllchaibag\Icons\64.png" />
+    <Content Include="GoogleChromePortable\Data\profile\Default\Web Applications\Manifest Resources\kefjledonklijopmnomlcbpllchaibag\Icons\96.png" />
+    <Content Include="GoogleChromePortable\Data\profile\Default\Web Applications\Manifest Resources\mpnpojknpmmopombnjdcgaaiekajbnjb\Icons\128.png" />
+    <Content Include="GoogleChromePortable\Data\profile\Default\Web Applications\Manifest Resources\mpnpojknpmmopombnjdcgaaiekajbnjb\Icons\192.png" />
+    <Content Include="GoogleChromePortable\Data\profile\Default\Web Applications\Manifest Resources\mpnpojknpmmopombnjdcgaaiekajbnjb\Icons\256.png" />
+    <Content Include="GoogleChromePortable\Data\profile\Default\Web Applications\Manifest Resources\mpnpojknpmmopombnjdcgaaiekajbnjb\Icons\32.png" />
+    <Content Include="GoogleChromePortable\Data\profile\Default\Web Applications\Manifest Resources\mpnpojknpmmopombnjdcgaaiekajbnjb\Icons\48.png" />
+    <Content Include="GoogleChromePortable\Data\profile\Default\Web Applications\Manifest Resources\mpnpojknpmmopombnjdcgaaiekajbnjb\Icons\64.png" />
+    <Content Include="GoogleChromePortable\Data\profile\Default\Web Applications\Manifest Resources\mpnpojknpmmopombnjdcgaaiekajbnjb\Icons\96.png" />
+    <Content Include="GoogleChromePortable\Data\profile\optimization_guide_model_store\15\EFB5C153BB14D509\EC5D5BE73A65DC02\VERSION.txt" />
+    <Content Include="GoogleChromePortable\GoogleChromePortable.exe" />
+    <Content Include="GoogleChromePortable\help.html" />
+    <Content Include="GoogleChromePortable\Other\Help\images\donation_button.png" />
+    <Content Include="GoogleChromePortable\Other\Help\images\favicon.ico" />
+    <Content Include="GoogleChromePortable\Other\Help\images\help_background_footer.png" />
+    <Content Include="GoogleChromePortable\Other\Help\images\help_background_header.png" />
+    <Content Include="GoogleChromePortable\Other\Help\images\help_logo_top.png" />
+    <Content Include="GoogleChromePortable\Other\Source\License.txt" />
+    <Content Include="GoogleChromePortable\Other\Source\ReadmeAndSource.txt" />
+    <Content Include="logo16x16.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="logocabramo16.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="GoogleChromePortable\Data\profile\AutofillStates\" />
+    <Folder Include="GoogleChromePortable\Data\profile\CertificateRevocation\" />
+    <Folder Include="GoogleChromePortable\Data\profile\Crashpad\attachments\" />
+    <Folder Include="GoogleChromePortable\Data\profile\Crashpad\reports\" />
+    <Folder Include="GoogleChromePortable\Data\profile\Crowd Deny\" />
+    <Folder Include="GoogleChromePortable\Data\profile\Default\blob_storage\8ca203e1-0591-4061-a5a1-a974b0e0051d\" />
+    <Folder Include="GoogleChromePortable\Data\profile\Default\Download Service\Files\" />
+    <Folder Include="GoogleChromePortable\Data\profile\Default\Extensions\Temp\" />
+    <Folder Include="GoogleChromePortable\Data\profile\Default\Web Applications\Manifest Resources\aghbiahbpaijignceidepookljebhfak\Icons Maskable\" />
+    <Folder Include="GoogleChromePortable\Data\profile\Default\Web Applications\Manifest Resources\aghbiahbpaijignceidepookljebhfak\Icons Monochrome\" />
+    <Folder Include="GoogleChromePortable\Data\profile\Default\Web Applications\Manifest Resources\agimnkijcaahngcdmfeangaknmldooml\Icons Maskable\" />
+    <Folder Include="GoogleChromePortable\Data\profile\Default\Web Applications\Manifest Resources\agimnkijcaahngcdmfeangaknmldooml\Icons Monochrome\" />
+    <Folder Include="GoogleChromePortable\Data\profile\Default\Web Applications\Manifest Resources\fhihpiojkbmbpdjeoajapmgkhlnakfjf\Icons Maskable\" />
+    <Folder Include="GoogleChromePortable\Data\profile\Default\Web Applications\Manifest Resources\fhihpiojkbmbpdjeoajapmgkhlnakfjf\Icons Monochrome\" />
+    <Folder Include="GoogleChromePortable\Data\profile\Default\Web Applications\Manifest Resources\fmgjjmmmlfnkbppncabfkddbjimcfncm\Icons Maskable\" />
+    <Folder Include="GoogleChromePortable\Data\profile\Default\Web Applications\Manifest Resources\fmgjjmmmlfnkbppncabfkddbjimcfncm\Icons Monochrome\" />
+    <Folder Include="GoogleChromePortable\Data\profile\Default\Web Applications\Manifest Resources\kefjledonklijopmnomlcbpllchaibag\Icons Maskable\" />
+    <Folder Include="GoogleChromePortable\Data\profile\Default\Web Applications\Manifest Resources\kefjledonklijopmnomlcbpllchaibag\Icons Monochrome\" />
+    <Folder Include="GoogleChromePortable\Data\profile\Default\Web Applications\Manifest Resources\mpnpojknpmmopombnjdcgaaiekajbnjb\Icons Maskable\" />
+    <Folder Include="GoogleChromePortable\Data\profile\Default\Web Applications\Manifest Resources\mpnpojknpmmopombnjdcgaaiekajbnjb\Icons Monochrome\" />
+    <Folder Include="GoogleChromePortable\Data\profile\Default\Web Applications\Temp\" />
+    <Folder Include="GoogleChromePortable\Data\profile\FileTypePolicies\" />
+    <Folder Include="GoogleChromePortable\Data\profile\FirstPartySetsPreloaded\" />
+    <Folder Include="GoogleChromePortable\Data\profile\hyphen-data\" />
+    <Folder Include="GoogleChromePortable\Data\profile\MEIPreload\" />
+    <Folder Include="GoogleChromePortable\Data\profile\OnDeviceHeadSuggestModel\" />
+    <Folder Include="GoogleChromePortable\Data\profile\OptimizationHints\" />
+    <Folder Include="GoogleChromePortable\Data\profile\OriginTrials\" />
+    <Folder Include="GoogleChromePortable\Data\profile\PKIMetadata\" />
+    <Folder Include="GoogleChromePortable\Data\profile\PrivacySandboxAttestationsPreloaded\" />
+    <Folder Include="GoogleChromePortable\Data\profile\RecoveryImproved\" />
+    <Folder Include="GoogleChromePortable\Data\profile\Safe Browsing\" />
+    <Folder Include="GoogleChromePortable\Data\profile\SafetyTips\" />
+    <Folder Include="GoogleChromePortable\Data\profile\SSLErrorAssistant\" />
+    <Folder Include="GoogleChromePortable\Data\profile\Subresource Filter\Unindexed Rules\" />
+    <Folder Include="GoogleChromePortable\Data\profile\ThirdPartyModuleList32\" />
+    <Folder Include="GoogleChromePortable\Data\profile\TpcdMetadata\" />
+    <Folder Include="GoogleChromePortable\Data\profile\TrustTokenKeyCommitments\" />
+    <Folder Include="GoogleChromePortable\Data\profile\WidevineCdm\" />
+    <Folder Include="GoogleChromePortable\Data\profile\ZxcvbnData\" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Import Project="..\packages\Selenium.WebDriver.4.10.0\build\Selenium.WebDriver.targets" Condition="Exists('..\packages\Selenium.WebDriver.4.10.0\build\Selenium.WebDriver.targets')" />
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>Este proyecto hace referencia a los paquetes NuGet que faltan en este equipo. Use la restauración de paquetes NuGet para descargarlos. Para obtener más información, consulte http://go.microsoft.com/fwlink/?LinkID=322105. El archivo que falta es {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\Selenium.WebDriver.4.10.0\build\Selenium.WebDriver.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Selenium.WebDriver.4.10.0\build\Selenium.WebDriver.targets'))" />
+  </Target>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>
